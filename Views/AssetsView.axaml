@@ -1,0 +1,480 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScottishGlen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
+             x:Class="ScottishGlen.Views.AssetsView"
+             x:DataType="vm:AssetsViewModel"
+             Background="#f5f7fa">
+
+    <!-- DataGrid styles -->
+    <UserControl.Styles>
+        <Style Selector="DataGrid">
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="RowBackground" Value="White" />
+        </Style>
+
+        <Style Selector="DataGridRow">
+            <Setter Property="Foreground" Value="#1f2937" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Height" Value="48" />
+        </Style>
+
+        <Style Selector="DataGridRow:nth-child(2n)">
+            <Setter Property="Background" Value="#fafbfc" />
+        </Style>
+
+        <Style Selector="DataGridRow:pointerover /template/ Rectangle#BackgroundRectangle">
+            <Setter Property="Fill" Value="#f0f4f8" />
+        </Style>
+
+        <Style Selector="DataGridRow:selected /template/ Rectangle#BackgroundRectangle">
+            <Setter Property="Fill" Value="#e3f2fd" />
+        </Style>
+
+        <Style Selector="DataGridRow:selected">
+            <Setter Property="Foreground" Value="#0d47a1" />
+        </Style>
+
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#6b7280" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="16,12" />
+            <Setter Property="Height" Value="44" />
+        </Style>
+
+        <Style Selector="DataGridCell">
+            <Setter Property="Foreground" Value="#1f2937" />
+            <Setter Property="Padding" Value="16,8" />
+        </Style>
+
+        <Style Selector="DataGridCell:selected">
+            <Setter Property="Foreground" Value="#0d47a1" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,Auto,*" Margin="24">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto,Auto" Margin="0,0,0,24">
+
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Assets"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#1f2937" />
+                <TextBlock Text="View and manage all hardware and software assets"
+                           FontSize="14"
+                           Foreground="#6b7280" />
+            </StackPanel>
+
+            <!-- Dashboard button -->
+            <Button Grid.Column="1"
+                    Command="{Binding NavigateToDashboardCommand}"
+                    Padding="16,10"
+                    Margin="0,0,12,0"
+                    Background="#6b7280"
+                    Foreground="White"
+                    BorderThickness="0"
+                    CornerRadius="6"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Image Source="/Assets/Return.png"
+                           Width="16"
+                           Height="16" />
+                    <TextBlock Text="Dashboard"
+                               FontSize="14"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#4b5563" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#374151" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+            <!-- Add hardware button -->
+            <Button Grid.Column="2"
+                    Command="{Binding NavigateToAddHardwareCommand}"
+                    Padding="16,10"
+                    Margin="0,0,12,0"
+                    Background="#1976d2"
+                    Foreground="White"
+                    BorderThickness="0"
+                    CornerRadius="6"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Image Source="/Assets/AssetAdd.png"
+                           Width="16"
+                           Height="16" />
+                    <TextBlock Text="Add Hardware"
+                               FontSize="14"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#1565c0" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#0d47a1" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+
+            <!-- Add software button -->
+            <Button Grid.Column="3"
+                    Command="{Binding NavigateToAddSoftwareCommand}"
+                    Padding="16,10"
+                    Background="#1976d2"
+                    Foreground="White"
+                    BorderThickness="0"
+                    CornerRadius="6"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Image Source="/Assets/AssetAdd.png"
+                           Width="16"
+                           Height="16" />
+                    <TextBlock Text="Add Software"
+                               FontSize="14"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#1565c0" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#0d47a1" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+        </Grid>
+
+        <!-- Stats -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="16" Margin="0,0,0,24">
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    BoxShadow="0 1 3 0 #10000000">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="TOTAL HARDWARE"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#6b7280" />
+                    <TextBlock Text="{Binding HardwareCount}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#1f2937" />
+                    <TextBlock Text="Physical devices"
+                               FontSize="12"
+                               Foreground="#1976d2" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    BoxShadow="0 1 3 0 #10000000">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="SOFTWARE INSTALLED"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#6b7280" />
+                    <TextBlock Text="{Binding SoftwareCount}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#1f2937" />
+                    <TextBlock Text="OS configured"
+                               FontSize="12"
+                               Foreground="#8b5cf6" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    BoxShadow="0 1 3 0 #10000000">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="IN USE"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#6b7280" />
+                    <TextBlock Text="{Binding InUseCount}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#1f2937" />
+                    <TextBlock Text="Assigned and Active"
+                               FontSize="12"
+                               Foreground="#10b981" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Column="3"
+                    Background="White"
+                    CornerRadius="8"
+                    Padding="20"
+                    BoxShadow="0 1 3 0 #10000000">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="UNASSIGNED"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#6b7280" />
+                    <TextBlock Text="{Binding UnassignedCount}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#1f2937" />
+                    <TextBlock Text="Needs attention"
+                               FontSize="12"
+                               Foreground="#f59e0b" />
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <!-- Asset table -->
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="8"
+                BoxShadow="0 1 3 0 #10000000">
+
+            <Grid RowDefinitions="Auto,*,Auto">
+
+                <!-- Table header -->
+                <Border Grid.Row="0"
+                        BorderBrush="#e5e7eb"
+                        BorderThickness="0,0,0,1"
+                        Padding="20,16">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="Asset Inventory"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2937"
+                                   VerticalAlignment="Center" />
+
+                        <TextBox Grid.Column="1"
+                                 Text="{Binding SearchText, Mode=TwoWay}"
+                                 Watermark="Search assets..."
+                                 Width="280"
+                                 Padding="10,8"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="13" />
+                    </Grid>
+                </Border>
+
+                <!-- Data grid -->
+                <ScrollViewer Grid.Row="1"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto">
+                    <DataGrid ItemsSource="{Binding FilteredAssets}"
+                              SelectedItem="{Binding SelectedAsset}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              GridLinesVisibility="None"
+                              CanUserResizeColumns="True"
+                              CanUserSortColumns="True"
+                              ColumnWidth="SizeToHeader">
+
+                        <DataGrid.Columns>
+
+                            <DataGridTemplateColumn Header="ACTIONS" Width="230" CanUserSort="False">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            
+                                            <!-- Edit Button -->
+                                            <Button
+                                                Command="{Binding $parent[UserControl].((vm:AssetsViewModel)DataContext).EditAssetCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="10,6"
+                                                Background="#e5e7eb"
+                                                Foreground="#1f2937"
+                                                BorderThickness="0"
+                                                CornerRadius="4">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <Image Source="/Assets/Edit.png"
+                                                           Width="12"
+                                                           Height="12" />
+                                                    <TextBlock Text="Edit"
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <Button.Styles>
+                                                    <Style
+                                                        Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#1976d2" />
+                                                    </Style>
+                                                    <Style Selector="Button:pointerover">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                    <Style
+                                                        Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#1565c0" />
+                                                    </Style>
+                                                    <Style Selector="Button:pressed">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                </Button.Styles>
+                                            </Button>
+                                            
+                                            <!-- Delete Button -->
+                                            <Button
+                                                Command="{Binding $parent[UserControl].((vm:AssetsViewModel)DataContext).DeleteAssetCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="10,6"
+                                                Background="#fee2e2"
+                                                Foreground="#dc2626"
+                                                BorderThickness="0"
+                                                CornerRadius="4">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <Image Source="/Assets/Delete.png"
+                                                           Width="12"
+                                                           Height="12" />
+                                                    <TextBlock Text="Delete"
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <Button.Styles>
+                                                    <Style
+                                                        Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#dc2626" />
+                                                    </Style>
+                                                    <Style Selector="Button:pointerover">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                    <Style
+                                                        Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#b91c1c" />
+                                                    </Style>
+                                                    <Style Selector="Button:pressed">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                </Button.Styles>
+                                            </Button>
+                                            
+                                            <!-- Check Button -->
+                                            <Button
+                                                Command="{Binding $parent[UserControl].((vm:AssetsViewModel)DataContext).CheckVulnerabilityCommand}"
+                                                CommandParameter="{Binding}"
+                                                Padding="10,6"
+                                                Background="#fef3c7"
+                                                Foreground="#f59e0b"
+                                                BorderThickness="0"
+                                                CornerRadius="4"
+                                                IsVisible="{Binding $parent[UserControl].((vm:AssetsViewModel)DataContext).IsItDepartment}">
+                                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                                    <Image Source="/Assets/Detect.png"
+                                                           Width="12"
+                                                           Height="12" />
+                                                    <TextBlock Text="Check"
+                                                               FontSize="11"
+                                                               FontWeight="SemiBold" />
+                                                </StackPanel>
+                                                <Button.Styles>
+                                                    <Style
+                                                        Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#f59e0b" />
+                                                    </Style>
+                                                    <Style Selector="Button:pointerover">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                    <Style
+                                                        Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                                        <Setter Property="Background" Value="#d97706" />
+                                                    </Style>
+                                                    <Style Selector="Button:pressed">
+                                                        <Setter Property="Foreground" Value="White" />
+                                                    </Style>
+                                                </Button.Styles>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="STATUS" MinWidth="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding StatusText}"
+                                                   Foreground="{Binding StatusColour}"
+                                                   FontSize="11"
+                                                   FontWeight="SemiBold"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTextColumn Header="ASSET TAG" Binding="{Binding Tag}" MinWidth="100"
+                                                FontWeight="SemiBold" />
+                            <DataGridTextColumn Header="MODEL" Binding="{Binding Model}" MinWidth="150" />
+                            <DataGridTextColumn Header="PROCESSOR" Binding="{Binding Processor}" MinWidth="180" />
+                            <DataGridTextColumn Header="RAM (GB)" Binding="{Binding RamGb}" MinWidth="80" />
+                            <DataGridTextColumn Header="STORAGE (GB)" Binding="{Binding StorageGb}" MinWidth="110" />
+                            <DataGridTextColumn Header="IP ADDRESS" Binding="{Binding IpAddress}" MinWidth="120" />
+                            <DataGridTextColumn Header="TYPE" Binding="{Binding Type}" MinWidth="120" />
+                            <DataGridTextColumn Header="NOTES" Binding="{Binding Notes}" MinWidth="150" />
+                            <DataGridTextColumn Header="PURCHASED"
+                                                Binding="{Binding PurchaseDate, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                                MinWidth="100" />
+                            <DataGridTextColumn Header="ADDED"
+                                                Binding="{Binding DateAdded, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                                MinWidth="90" />
+                            <DataGridTextColumn Header="LAST EDITED"
+                                                Binding="{Binding LastEdited, StringFormat='{}{0:dd/MM/yyyy}'}"
+                                                MinWidth="110" />
+                            <DataGridTextColumn Header="OPERATING SYSTEM" Binding="{Binding OperatingSystem}"
+                                                MinWidth="150" />
+                            <DataGridTextColumn Header="OS VERSION" Binding="{Binding Version}" MinWidth="150" />
+                            <DataGridTextColumn Header="OS MANUFACTURER" Binding="{Binding Manufacturer}"
+                                                MinWidth="150" />
+                            <DataGridTextColumn Header="ASSIGNED TO" Binding="{Binding EmployeeName}" MinWidth="150" />
+
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </ScrollViewer>
+
+                <!-- Footer -->
+                <Border Grid.Row="2"
+                        BorderBrush="#e5e7eb"
+                        BorderThickness="0,1,0,0"
+                        Padding="20,12"
+                        Background="#fafbfc">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <TextBlock Grid.Column="0"
+                                   Text="{Binding FilteredAssets.Count, StringFormat='Showing {0}'}"
+                                   FontSize="13"
+                                   Foreground="#6b7280" />
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding Message}"
+                                   FontSize="13"
+                                   Foreground="#1976d2"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,16,0"
+                                   IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+                        <TextBlock Grid.Column="2"
+                                   Text="{Binding TotalAssets, StringFormat='{}{0} total assets'}"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2937" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

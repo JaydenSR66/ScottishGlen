@@ -1,0 +1,203 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScottishGlen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
+             x:Class="ScottishGlen.Views.AddEmployeeView"
+             x:DataType="vm:AddEmployeeViewModel"
+             Background="#f5f7fa">
+
+    <ScrollViewer>
+        <StackPanel Margin="40" Spacing="24" MaxWidth="900">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="4">
+                    <TextBlock Text="Add New Employee"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#1f2937" />
+                    <TextBlock Text="Fill in the hardware details or use auto-detect"
+                               FontSize="14"
+                               Foreground="#6b7280" />
+                </StackPanel>
+
+                <!-- Return button -->
+                <Button Grid.Column="1"
+                        Command="{Binding NavigateToEmployeesCommand}"
+                        Padding="16,10"
+                        Background="#6b7280"
+                        Foreground="White"
+                        BorderThickness="0"
+                        CornerRadius="6"
+                        VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Image Source="/Assets/Return.png"
+                               Width="16"
+                               Height="16" />
+                        <TextBlock Text="Return"
+                                   FontSize="14"
+                                   FontWeight="SemiBold" />
+                    </StackPanel>
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="#4b5563" />
+                        </Style>
+                        <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="#374151" />
+                        </Style>
+                    </Button.Styles>
+                </Button>
+            </Grid>
+
+            <!-- Form -->
+            <Border Background="White"
+                    CornerRadius="8"
+                    Padding="32"
+                    BoxShadow="0 1 3 0 #10000000">
+                <StackPanel Spacing="20">
+
+                    <!-- First Name -->
+                    <Grid ColumnDefinitions="*,16,*">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Text="Forename *"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#1f2937" />
+                            <TextBox Text="{Binding FirstName}"
+                                     Watermark="e.g. John"
+                                     Padding="10,8"
+                                     CornerRadius="6"
+                                     BorderBrush="#d1d5db"
+                                     BorderThickness="1" />
+                        </StackPanel>
+
+                        <!-- Last Name -->
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Text="Surname *"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#1f2937" />
+                            <TextBox Text="{Binding LastName}"
+                                     Watermark="e.g., Doe"
+                                     Padding="10,8"
+                                     CornerRadius="6"
+                                     BorderBrush="#d1d5db"
+                                     BorderThickness="1" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Email -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Email Address *"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding Email}"
+                                 Watermark="e.g., john@doe.com"
+                                 Padding="10,8"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1" />
+                    </StackPanel>
+
+                    <!-- Password -->
+                    <Grid ColumnDefinitions="*,16,*">
+                        <StackPanel Grid.Column="0" Spacing="6">
+                            <TextBlock Text="Password *"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#1f2937" />
+                            <TextBox Text="{Binding Password}"
+                                     Watermark="Enter password"
+                                     Padding="10,8"
+                                     CornerRadius="6"
+                                     BorderBrush="#d1d5db"
+                                     BorderThickness="1" />
+                        </StackPanel>
+
+                        <!-- Confirm Password -->
+                        <StackPanel Grid.Column="2" Spacing="6">
+                            <TextBlock Text="Confirm Password *"
+                                       FontWeight="SemiBold"
+                                       FontSize="13"
+                                       Foreground="#1f2937" />
+                            <TextBox Text="{Binding ConfirmPassword}"
+                                     Watermark="Re-enter password"
+                                     Padding="10,8"
+                                     CornerRadius="6"
+                                     BorderBrush="#d1d5db"
+                                     BorderThickness="1" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Employee Department -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Department *"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <ComboBox ItemsSource="{Binding Departments}"
+                                  SelectedItem="{Binding Department}"
+                                  PlaceholderText="Select a department"
+                                  HorizontalAlignment="Stretch"
+                                  Padding="10,8"
+                                  CornerRadius="6"
+                                  BorderBrush="#d1d5db"
+                                  BorderThickness="1" />
+                    </StackPanel>
+
+                    <!-- Footer -->
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="4">
+                            <TextBlock Text="* Required fields"
+                                       FontSize="12"
+                                       Foreground="#6b7280" />
+
+                            <!-- Message display -->
+                            <Border Background="#f0f9ff"
+                                    BorderBrush="#3b82f6"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Padding="12"
+                                    IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                                <TextBlock Text="{Binding Message}"
+                                           Foreground="#1e40af"
+                                           FontSize="13"
+                                           TextWrapping="Wrap" />
+                            </Border>
+                        </StackPanel>
+
+                        <!-- Save Button -->
+                        <Button Grid.Column="1"
+                                Command="{Binding AddEmployeeCommand}"
+                                Padding="20,10"
+                                Background="#1976d2"
+                                Foreground="White"
+                                BorderThickness="0"
+                                CornerRadius="6">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Image Source="/Assets/Save.png"
+                                       Width="16"
+                                       Height="16" />
+                                <TextBlock Text="Add Employee"
+                                           FontSize="14"
+                                           FontWeight="SemiBold" />
+                            </StackPanel>
+                            <Button.Styles>
+                                <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                    <Setter Property="Background" Value="#1565c0" />
+                                </Style>
+                                <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                    <Setter Property="Background" Value="#0d47a1" />
+                                </Style>
+                            </Button.Styles>
+                        </Button>
+                    </Grid>
+
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

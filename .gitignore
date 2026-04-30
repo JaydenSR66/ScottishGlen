@@ -1,0 +1,156 @@
+﻿# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+msbuild.log
+msbuild.err
+msbuild.wrn
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.opensdf
+*.sdf
+*.[Cc]ache
+*.ilk
+*.meta
+*.obj
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+*~
+[Tt]est[Rr]esult*
+[Bb]uild[Ll]og.*
+*.[Pp]ublish.xml
+
+# Rider
+.idea/
+*.sln.iml
+*.csproj.iml
+*.DotSettings.user
+*.rider/
+_ReSharper.*
+*_ReSharper*
+.[Rr]e[Ss]harper
+
+# Avalonia specific
+*.avalonia
+*.aotprofile
+
+# NuGet
+[Nn]uget/
+*.nupkg
+packages/
+.nuget/
+nuget.exe
+packages-msbuild/
+.npm/
+
+# OS generated
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# User-specific files
+*.userprefs
+
+# Backup files
+*.bak
+*.tmp
+*.temp
+
+# Logs
+*.log
+*.etl
+logs/
+[Tt]emp/
+*.lc
+
+# Environment files (for connection strings)
+.env
+.env.local
+.env.development
+.env.production
+appsettings.Development.json
+appsettings.json
+
+# Compiled outputs
+*.com
+*.class
+*.dll
+*.exe
+*.pdb
+*.min.*
+
+# Local History for Visual Studio
+.localhistory/
+
+# CodeRush
+.cr/
+
+# Python Tools for Visual Studio (PTVS)
+__pycache__/
+*.pyc
+
+# Cake - Uncomment if using Cake
+# tools/
+
+# Tabs Studio
+*.tss
+
+# Telerik's JustMock configuration file
+*.jmconfig
+
+# BizTalk build output
+*.btp.cs
+*.btm.cs
+*.odx.cs
+*.xsd.cs
+
+# OpenCover UI analysis results
+OpenCover/
+
+# Azure Stream Analytics local run output
+ASALocalRun/
+
+# MSBuild Binary and Structured Log
+*.binlog
+
+# NVidia Nsight GPU debugger configuration
+.nsight-gpu-debug/
+
+# MFractors (Xamarin productivity tool) working folder
+.mfractor/

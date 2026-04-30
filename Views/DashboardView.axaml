@@ -1,0 +1,127 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScottishGlen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
+             x:Class="ScottishGlen.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             Background="#f5f7fa">
+
+    <Grid Margin="40">
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    Spacing="40"
+                    MaxWidth="800">
+
+            <!-- Welcome message -->
+            <StackPanel Spacing="8">
+                <TextBlock Text="{Binding WelcomeMessage}"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           Foreground="#1f2937"
+                           TextAlignment="Center" />
+                <TextBlock Text="Select an option below to get started"
+                           FontSize="16"
+                           Foreground="#6b7280"
+                           TextAlignment="Center" />
+            </StackPanel>
+
+            <!-- Navigation cards -->
+            <Grid ColumnDefinitions="*,24,*" RowDefinitions="Auto,24,Auto">
+
+                <!-- View Employees card -->
+                <Border Grid.Column="0" Grid.Row="0"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="32"
+                        BoxShadow="0 4 6 0 #10000000"
+                        MinHeight="180"
+                        Cursor="Hand">
+                    <Button Command="{Binding NavigateToEmployee}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Padding="0">
+                        <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="64"
+                                    Height="64"
+                                    Background="#1976d2"
+                                    CornerRadius="32">
+                                <Image Source="/Assets/PersonGroup.png"
+                                       Width="32"
+                                       Height="32" />
+                            </Border>
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="View Employees"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1f2937"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="Manage employee information"
+                                           FontSize="14"
+                                           Foreground="#6b7280"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <Border.Styles>
+                        <Style Selector="Border:pointerover">
+                            <Setter Property="BoxShadow" Value="0 10 15 0 #20000000" />
+                        </Style>
+                    </Border.Styles>
+                </Border>
+
+                <!-- View Assets card -->
+                <Border Grid.Column="2" Grid.Row="0"
+                        Background="White"
+                        CornerRadius="12"
+                        Padding="32"
+                        BoxShadow="0 4 6 0 #10000000"
+                        MinHeight="180"
+                        Cursor="Hand">
+                    <Button Command="{Binding NavigateToAsset}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            Padding="0">
+                        <StackPanel Spacing="16" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Border Width="64"
+                                    Height="64"
+                                    Background="#1976d2"
+                                    CornerRadius="32">
+                                <Image Source="/Assets/Computer.png"
+                                       Width="32"
+                                       Height="32" />
+                            </Border>
+                            <StackPanel Spacing="6">
+                                <TextBlock Text="View Assets"
+                                           FontSize="20"
+                                           FontWeight="SemiBold"
+                                           Foreground="#1f2937"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock Text="Manage hardware and software"
+                                           FontSize="14"
+                                           Foreground="#6b7280"
+                                           TextAlignment="Center"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                    <Border.Styles>
+                        <Style Selector="Border:pointerover">
+                            <Setter Property="BoxShadow" Value="0 10 15 0 #20000000" />
+                        </Style>
+                    </Border.Styles>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</UserControl>

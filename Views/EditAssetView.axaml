@@ -1,0 +1,366 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScottishGlen.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="800"
+             x:Class="ScottishGlen.Views.EditAssetView"
+             x:DataType="vm:EditAssetViewModel"
+             Background="#f5f7fa">
+
+    <Grid RowDefinitions="Auto,*" Margin="24">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+            <StackPanel Grid.Column="0" Spacing="4">
+                <TextBlock Text="Edit Asset"
+                           FontSize="32"
+                           FontWeight="Bold"
+                           Foreground="#1f2937" />
+                <TextBlock Text="Modify hardware and software details"
+                           FontSize="14"
+                           Foreground="#6b7280" />
+            </StackPanel>
+
+            <!-- Return button -->
+            <Button Grid.Column="1"
+                    Command="{Binding ReturnCommand}"
+                    Padding="16,10"
+                    Background="#6b7280"
+                    Foreground="White"
+                    BorderThickness="0"
+                    CornerRadius="6"
+                    VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Image Source="/Assets/Return.png"
+                           Width="16"
+                           Height="16" />
+                    <TextBlock Text="Return"
+                               FontSize="14"
+                               FontWeight="SemiBold" />
+                </StackPanel>
+                <Button.Styles>
+                    <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#4b5563" />
+                    </Style>
+                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                        <Setter Property="Background" Value="#374151" />
+                    </Style>
+                </Button.Styles>
+            </Button>
+        </Grid>
+
+        <!-- Form content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="20" MaxWidth="900">
+
+                <!-- Hardware information -->
+                <Border Background="White"
+                        CornerRadius="8"
+                        Padding="24"
+                        BoxShadow="0 1 3 0 #10000000">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="Hardware Information"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2937" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                              RowSpacing="12">
+
+                            <!-- Asset Tag -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Asset Tag *" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Tag}"
+                                         Watermark="e.g., SG-001"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Model -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Model" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Model}"
+                                         Watermark="e.g., Dell Latitude 5520"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Type -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Type" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Type}"
+                                         Watermark="e.g., x64-based PC"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Processor -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Processor" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Processor}"
+                                         Watermark="e.g., Intel i7-1185G7"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Ram -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="RAM (GB)" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding RamGb}"
+                                         Watermark="e.g., 16"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Storage -->
+                            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Storage (GB)" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding StorageGb}"
+                                         Watermark="e.g., 512"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Ip Address -->
+                            <StackPanel Grid.Row="3" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="IP Address" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding IpAddress}"
+                                         Watermark="e.g., 192.168.1.100"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Purchase Date -->
+                            <StackPanel Grid.Row="3" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Purchase Date" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <DatePicker SelectedDate="{Binding PurchaseDate}"
+                                            CornerRadius="6"
+                                            Padding="10"
+                                            Background="White"
+                                            BorderBrush="#d1d5db"
+                                            BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Notes -->
+                            <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Spacing="6">
+                                <TextBlock Text="Notes" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Notes}"
+                                         Watermark="Additional notes"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         MinHeight="80"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Software information -->
+                <Border Background="White"
+                        CornerRadius="8"
+                        Padding="24"
+                        BoxShadow="0 1 3 0 #10000000">
+                    <StackPanel Spacing="16">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Text="Software Information"
+                                       FontSize="18"
+                                       FontWeight="SemiBold"
+                                       Foreground="#1f2937"
+                                       VerticalAlignment="Center" />
+
+                            <Button Grid.Column="1"
+                                    Command="{Binding LoadSoftwareInfoCommand}"
+                                    Padding="12,8"
+                                    Background="#1976d2"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    CornerRadius="6">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <Image Source="/Assets/Sync.png"
+                                           Width="16"
+                                           Height="16" />
+                                    <TextBlock Text="Auto-Detect OS"
+                                               FontSize="13"
+                                               FontWeight="SemiBold" />
+                                </StackPanel>
+                                <Button.Styles>
+                                    <Style
+                                        Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                        <Setter Property="Background" Value="#1565c0" />
+                                    </Style>
+                                    <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                        <Setter Property="Background" Value="#0d47a1" />
+                                    </Style>
+                                </Button.Styles>
+                            </Button>
+                        </Grid>
+
+                        <Border Background="#fef3c7"
+                                BorderBrush="#f59e0b"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12"
+                                IsVisible="{Binding !HasSoftware}">
+                            <StackPanel Spacing="4">
+                                <TextBlock Text="No software installed on this asset"
+                                           Foreground="#92400e"
+                                           FontSize="13"
+                                           FontWeight="SemiBold" />
+                                <TextBlock
+                                    Text="Use the 'Auto-Detect OS' button above or manually enter the operating system details to add software to this asset."
+                                    Foreground="#92400e"
+                                    FontSize="12"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="16" RowDefinitions="Auto,Auto" RowSpacing="12">
+
+                            <!-- Operating System -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Operating System" FontSize="13" FontWeight="Medium"
+                                           Foreground="#374151" />
+                                <TextBox Text="{Binding OperatingSystem}"
+                                         Watermark="e.g., Windows 11 Pro"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Version -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                                <TextBlock Text="Version" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Version}"
+                                         Watermark="e.g., 22H2"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+
+                            <!-- Manufacturer -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                                <TextBlock Text="Manufacturer" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                                <TextBox Text="{Binding Manufacturer}"
+                                         Watermark="e.g., Microsoft"
+                                         Padding="10"
+                                         CornerRadius="6"
+                                         BorderBrush="#d1d5db"
+                                         BorderThickness="1" />
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Employee assignment -->
+                <Border Background="White"
+                        CornerRadius="8"
+                        Padding="24"
+                        BoxShadow="0 1 3 0 #10000000">
+                    <StackPanel Spacing="16">
+                        <TextBlock Text="Employee Assignment"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="#1f2937" />
+
+                        <Border Background="#fef3c7"
+                                BorderBrush="#f59e0b"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Padding="12"
+                                IsVisible="{Binding !IsItDepartment}">
+                            <TextBlock
+                                Text="You can only unassign yourself from this asset. Contact IT to reassign to another employee."
+                                Foreground="#92400e"
+                                FontSize="13"
+                                TextWrapping="Wrap" />
+                        </Border>
+
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Assigned To *" FontSize="13" FontWeight="Medium" Foreground="#374151" />
+                            <ComboBox ItemsSource="{Binding Employees}"
+                                      SelectedItem="{Binding SelectedEmployee}"
+                                      HorizontalAlignment="Stretch"
+                                      Padding="10"
+                                      CornerRadius="6"
+                                      Background="White"
+                                      BorderBrush="#d1d5db"
+                                      BorderThickness="1">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   Foreground="#1f2937" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Message display -->
+                <Border Background="#f0f9ff"
+                        BorderBrush="#3b82f6"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12"
+                        IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                    <TextBlock Text="{Binding Message}"
+                               Foreground="#1e40af"
+                               FontSize="13"
+                               TextWrapping="Wrap" />
+                </Border>
+
+                <!-- Save button -->
+                <Button Command="{Binding SaveAssetCommand}"
+                        HorizontalAlignment="Right"
+                        Padding="24,12"
+                        Margin="0,8,0,24"
+                        Background="#1976d2"
+                        Foreground="White"
+                        BorderThickness="0"
+                        CornerRadius="6">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Image Source="/Assets/Save.png"
+                               Width="16"
+                               Height="16" />
+                        <TextBlock Text="Save Changes"
+                                   FontSize="14"
+                                   FontWeight="SemiBold" />
+                    </StackPanel>
+                    <Button.Styles>
+                        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="#1565c0" />
+                        </Style>
+                        <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                            <Setter Property="Background" Value="#0d47a1" />
+                        </Style>
+                    </Button.Styles>
+                </Button>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+</UserControl>

@@ -1,0 +1,227 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ScottishGlen.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="500" d:DesignHeight="800"
+        x:Class="ScottishGlen.Views.RegisterWindow"
+        x:DataType="vm:RegisterViewModel"
+        Title="ScottishGlen - Register"
+        Icon="/Assets/ScottishGlen_Logo.ico"
+        Width="500"
+        Height="900"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Background="#f5f7fa">
+
+    <Window.Styles>
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#1f2937" />
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#1976d2" />
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="Foreground" Value="#1f2937" />
+        </Style>
+        <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#9ca3af" />
+        </Style>
+        <Style Selector="ComboBox">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#1f2937" />
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    MaxWidth="400">
+
+            <!-- Register card -->
+            <Border Background="White"
+                    CornerRadius="12"
+                    Padding="40"
+                    BoxShadow="0 4 6 0 #10000000">
+                <StackPanel Spacing="24">
+
+                    <!-- Header -->
+                    <StackPanel Spacing="8">
+                        <Border Width="80"
+                                Height="80"
+                                Background="#1976d2"
+                                CornerRadius="40"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,8">
+                            <Image Source="/Assets/ScottishGlen_Logo.png"
+                                   Width="48"
+                                   Height="48" />
+                        </Border>
+                        <TextBlock Text="Create Account"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="#1f2937"
+                                   HorizontalAlignment="Center" />
+                        <TextBlock Text="Join ScottishGlen Energy"
+                                   FontSize="14"
+                                   Foreground="#6b7280"
+                                   HorizontalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- First Name -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="First Name"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding FirstName}"
+                                 Watermark="Enter your first name"
+                                 Padding="12,10"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="14" />
+                    </StackPanel>
+
+                    <!-- Last Name -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Last Name"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding LastName}"
+                                 Watermark="Enter your last name"
+                                 Padding="12,10"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="14" />
+                    </StackPanel>
+
+                    <!-- Email -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Email"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding Email}"
+                                 Watermark="Enter your email"
+                                 Padding="12,10"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="14" />
+                    </StackPanel>
+
+                    <!-- Department -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Department"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <ComboBox
+                            ItemsSource="{Binding Departments}"
+                            SelectedItem="{Binding Department}"
+                            Padding="12,10"
+                            CornerRadius="6"
+                            BorderBrush="#d1d5db"
+                            BorderThickness="1"
+                            FontSize="14"
+                            HorizontalAlignment="Stretch" />
+                    </StackPanel>
+
+                    <!-- Password -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Password"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding Password}"
+                                 PasswordChar="•"
+                                 Watermark="Enter your password"
+                                 Padding="12,10"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="14" />
+                    </StackPanel>
+
+                    <!-- Confirm Password -->
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="Confirm Password"
+                                   FontWeight="SemiBold"
+                                   FontSize="13"
+                                   Foreground="#1f2937" />
+                        <TextBox Text="{Binding ConfirmPassword}"
+                                 PasswordChar="•"
+                                 Watermark="Confirm your password"
+                                 Padding="12,10"
+                                 CornerRadius="6"
+                                 BorderBrush="#d1d5db"
+                                 BorderThickness="1"
+                                 FontSize="14" />
+                    </StackPanel>
+
+                    <!-- Register button -->
+                    <Button Command="{Binding RegisterCommand}"
+                            HorizontalAlignment="Stretch"
+                            Padding="16,12"
+                            Background="#1976d2"
+                            Foreground="White"
+                            BorderThickness="0"
+                            CornerRadius="6"
+                            Margin="0,8,0,0">
+                        <TextBlock Text="Register"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center" />
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="#1565c0" />
+                            </Style>
+                            <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="#0d47a1" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <!-- Back to Login -->
+                    <Button Command="{Binding NavigateToLoginCommand}"
+                            HorizontalAlignment="Stretch"
+                            Padding="12,10"
+                            Background="Transparent"
+                            Foreground="#1976d2"
+                            BorderThickness="0"
+                            CornerRadius="6">
+                        <TextBlock Text="Already have an account? Login"
+                                   FontSize="13"
+                                   HorizontalAlignment="Center" />
+                        <Button.Styles>
+                            <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+                                <Setter Property="Background" Value="#f3f4f6" />
+                            </Style>
+                        </Button.Styles>
+                    </Button>
+
+                    <!-- Message display -->
+                    <Border Background="#fee2e2"
+                            BorderBrush="#dc2626"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12"
+                            IsVisible="{Binding Message, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                        <TextBlock Text="{Binding Message}"
+                                   Foreground="#dc2626"
+                                   FontSize="13"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
+                    </Border>
+
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</Window>
