@@ -1,11 +1,11 @@
-# 🏴󠁧󠁢󠁳󠁣󠁴󠁿 ScottishGlen Asset Tracker (CMP307)
+# ScottishGlen Asset Tracker (CMP307)
 
 This project was developed for **CMP307 – Software Engineering Practice** at Abertay University.  
 The aim is to provide ScottishGlen, an energy company, with a lightweight desktop application to track and manage employee hardware and software assets, following a recent internal security incident.
 
 ---
 
-## 📋 Overview
+## Overview
 
 The ScottishGlen Asset Tracker is a Windows desktop application built to support ScottishGlen's implementation of the **CIS Critical Security Controls**. The system allows employees to manage their assigned assets and enables the IT department to monitor all assets organisation-wide, including on-demand vulnerability scanning via the **NIST National Vulnerability Database (NVD) API**.
 
@@ -13,9 +13,9 @@ Prior to this system, no formal asset tracking process existed at ScottishGlen. 
 
 ---
 
-## ✨ Features
+## Features
 
-### 👤 All Employees
+### All Employees
 - Register and log in securely with email and password authentication
 - Add, view, edit and delete their own asset records (hardware + software)
 - Auto-detect system hardware and software information using **Windows Management Instrumentation (WMI)**
@@ -23,14 +23,14 @@ Prior to this system, no formal asset tracking process existed at ScottishGlen. 
 - Add optional free-text notes to each asset record
 - View and manage their own employee profile
 
-### 🔐 IT Department (Admin)
+### IT Department (Admin)
 - View and manage **all** employee and asset records across the organisation
 - Perform **on-demand vulnerability checks** against asset data using the NIST NVD API
 - Automatically surface **high** and **critical** severity CVEs published within the last three years
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 The application follows the **Model-View-ViewModel (MVVM)** architectural pattern:
 
@@ -42,7 +42,7 @@ The system is composed of five core MVVM components: Login, Register, Asset, Emp
 
 ---
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 | Category | Technology |
 |---|---|
@@ -59,7 +59,7 @@ The system is composed of five core MVVM components: Login, Register, Asset, Emp
 
 ---
 
-## 🗄️ Database Schema
+## Database Schema
 
 The database consists of three core tables:
 
@@ -73,7 +73,7 @@ All database tables are encrypted at rest using **MariaDB Transparent Data Encry
 
 ---
 
-## 🔒 Security
+## Security
 
 - Passwords are hashed using **BCrypt**
 - Database encrypted at rest via **MariaDB TDE**
@@ -83,7 +83,7 @@ All database tables are encrypted at rest using **MariaDB Transparent Data Encry
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -123,7 +123,7 @@ dotnet run
 
 ---
 
-## 👤 Author
+## Author
 
 **Jayden Robertson**  
 Abertay University – CMP307 Software Engineering Practice
